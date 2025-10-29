@@ -148,7 +148,7 @@ class Element(IText):
         Returns:
             bool: [description]
         """
-        S = e.bbox.get_area()
+        S = e.bbox.width * e.bbox.height
         if not S: return False
 
         # it's not practical to set a general threshold to consider the margin, so two steps:
@@ -156,7 +156,7 @@ class Element(IText):
         # - check the length in main direction strictly
         # A contains B => A & B = B
         intersection = self.bbox & e.bbox
-        factor = round(intersection.get_area()/S, 2)
+        factor = round((intersection.width * intersection.height)/S, 2)
         if factor<threshold: return False
 
         # check length
@@ -185,7 +185,7 @@ class Element(IText):
 
         # Note: if bbox_1 and bbox_2 intersects with only an edge, b is not empty but b.get_area()=0
         # so give a small value when they're intersected but the area is zero
-        a1, a2, a = bbox_1.get_area(), bbox_2.get_area(), b.get_area()
+        a1, a2, a = bbox_1.width * bbox_1.height, bbox_2.width * bbox_2.height, b.width * b.height
         factor = a/min(a1,a2) if a else 1e-6
         return bbox_1 | bbox_2 if factor >= threshold else None
 

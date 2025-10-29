@@ -157,7 +157,7 @@ class Segments:
     @property
     def is_iso_oriented(self):
         '''ISO-oriented criterion: the ratio of real area to bbox exceeds 0.9.'''
-        bbox_area = self.bbox.get_area()
+        bbox_area = self.bbox.width * self.bbox.height
         return bbox_area==0 or self.area/bbox_area>=constants.FACTOR_MOST
 
 
@@ -254,7 +254,7 @@ class Path:
 
             # update bbox: note iso-oriented line segments -> S.bbox.get_area()==0
             rect = S.bbox
-            if rect.get_area()==0: rect += (-w, -w, w, w)
+            if rect.width * rect.height==0: rect += (-w, -w, w, w)
             self.bbox |= rect
 
 
